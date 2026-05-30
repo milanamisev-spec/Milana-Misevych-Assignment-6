@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milana Misevych - Assignment 6</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6f3ff;
+      margin: 0;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .chart-container {
+      max-width: 650px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      color: #1f4e79;
+      margin-bottom: 25px;
+    }
+
+    canvas {
+      max-width: 100%;
+    }
+
+    .source {
+      margin-top: 25px;
+      font-size: 14px;
+    }
+
+    .source a {
+      color: #0056b3;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .source a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="chart-container">
+    <h1>Where People Listen to Podcasts</h1>
+
+    <canvas id="podcastChart"></canvas>
+
+    <p class="source">
+      Source:
+      <a href="https://www.edisonresearch.com/the-podcast-consumer-2017/" target="_blank">
+        Edison Research - The Podcast Consumer 2017
+      </a>
+    </p>
+  </div>
+
+  <script>
+    const listenWhere = ["Home", "Work", "Commuting", "Other"];
+    const listenPercent = [51, 14, 25, 10];
+
+    const chartCanvas = document.getElementById("podcastChart");
+
+    new Chart(chartCanvas, {
+      type: "pie",
+      data: {
+        labels: listenWhere,
+        datasets: [
+          {
+            label: "Percent of Listeners",
+            data: listenPercent,
+            backgroundColor: [
+              "#4e79a7",
+              "#f28e2b",
+              "#59a14f",
+              "#e15759"
+            ],
+            borderColor: "#ffffff",
+            borderWidth: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: "bottom"
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return context.label + ": " + context.raw + "%";
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
